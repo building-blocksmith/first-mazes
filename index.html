@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First mazes</title>
+<meta name="claude:search" content="Fifty easy picture mazes for a young child, played by dragging a character along a wide path to its goal, such as a bee to a flower. The first ten have one winding path, and the rest slowly add dead ends, up to six. Flat colors, one maze at a time, with a picture menu.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The page may load only its own files. Nothing can be sent anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'none'">
+<meta name="theme-color" content="#cfe3ae">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mazes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest?v=1">
+<link rel="icon" href="icons/icon-192.png?v=1">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1">
+<link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+<main id="play">
+  <header>
+    <button id="menu-button" type="button" aria-label="All mazes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="7" height="7" rx="2"/><rect x="13.500" y="13.500" width="7" height="7" rx="2"/></svg>
+    </button>
+    <h1 id="words" aria-live="polite"></h1>
+    <div id="after" hidden>
+      <button id="again" type="button" aria-label="Do this maze again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.200 -5.100M7.500 3v4.200h4.200"/></svg></button>
+      <button id="next" type="button" aria-label="Next maze"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 12h14M12.500 6l6 6l-6 6"/></svg></button>
+    </div>
+    <button id="sound" type="button" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M4 9.500v5h3.500l4.500 4v-13l-4.500 4z"/><path class="on" d="M15.500 9q2.500 3 0 6M18 6.500q5 5.500 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>
+    </button>
+  </header>
+  <div id="stage"><svg id="maze" tabindex="0" role="application"></svg></div>
+</main>
+<nav id="menu" aria-label="All mazes" hidden></nav>
+<div id="trouble" hidden></div>
+<script>
+/* Written for very old browsers on purpose. If no maze is on the screen after 5 seconds, say why. */
+var troubles = [];
+window.addEventListener('error', function (e) {
+  var from = e.target && (e.target.src || e.target.href);
+  troubles.push(e.message ? e.message + ' (' + String(e.filename).split('/').pop() + ' line ' + e.lineno + ')' : 'Could not load ' + String(from).split('/').pop());
+}, true);
+setTimeout(function () {
+  var svg = document.getElementById('maze'), box = svg.getBoundingClientRect(), size = '';
+  try { var ink = svg.querySelector('path').getBoundingClientRect(); size = Math.round(ink.width) + ' x ' + Math.round(ink.height); } catch (e) { size = 'nothing drawn'; }
+  if (window.__mazes && box.height > 50 && /^[1-9]\d+ x [1-9]\d+$/.test(size) && !troubles.length) return;
+  var note = document.getElementById('trouble');
+  note.textContent = 'For a grown-up: the maze could not be shown. ' + (troubles.join('; ') || 'No error was reported.') +
+    ' | Space ' + Math.round(box.width) + ' x ' + Math.round(box.height) + ', path ' + size + ' | ' + navigator.userAgent;
+  note.hidden = false; note.style.display = 'block';
+}, 5000);
+</script>
+<script src="art.js?v=4"></script>
+<script src="mazes.js?v=2"></script>
+<script src="app.js?v=9"></script>
+</body>
+</html>
